@@ -1,0 +1,16 @@
+"use client";
+import { useState } from 'react';
+import Link from 'next/link';
+
+export default function Signup() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  return (
+    <div className="min-h-screen flex">
+      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-violet-900 via-fuchsia-900 to-pink-900 p-12 flex-col justify-between relative overflow-hidden"><div className="absolute inset-0"><img src="https://images.unsplash.com/photo-1675495666589-94cdafbcfcc8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDAxMzJ8MHwxfHNlYXJjaHw5fHxCdWlsZCUyMGElMjBwb3J0Zm9saW8lMjB3ZWJzaXRlJTIwd2l0aCUyMGRhcmslMjBtb2RlfGVufDB8MHx8fDE3NjU3OTI5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Signup" className="w-full h-full object-cover opacity-30" /></div><div className="absolute inset-0 bg-gradient-to-br from-violet-900/80 via-fuchsia-900/80 to-pink-900/80"></div><div className="relative z-10"><Link href="/" className="inline-flex items-center gap-3"><img src="https://images.unsplash.com/photo-1505238680356-667803448bb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDAxMzJ8MHwxfHNlYXJjaHwxfHxCdWlsZCUyMGElMjBwb3J0Zm9saW8lMjB3ZWJzaXRlJTIwd2l0aCUyMGRhcmslMjBtb2RlfGVufDB8MHx8fDE3NjU3OTI5Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Logo" className="w-12 h-12 rounded-xl object-cover" /><span className="text-3xl font-bold text-white">Shadowfolio</span></Link></div><div className="relative z-10 space-y-6"><h1 className="text-5xl font-bold text-white">Start your journey</h1><p className="text-xl text-white/80">Join our community today.</p></div></div>
+      <div className="w-full lg:w-1/2 bg-white flex items-center justify-center p-8"><div className="w-full max-w-md space-y-8"><div><h2 className="text-4xl font-bold text-gray-900 mb-2">Create account</h2><p className="text-gray-600">Get started with your free account</p></div><form className="space-y-5"><div><label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label><input type="text" value={name} onChange={(e) => setName(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-violet-500 outline-none" placeholder="John Doe" /></div><div><label className="block text-sm font-medium text-gray-700 mb-2">Email</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-violet-500 outline-none" placeholder="john@example.com" /></div><div><label className="block text-sm font-medium text-gray-700 mb-2">Password</label><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-violet-500 outline-none" placeholder="••••••••" /></div><button type="submit" className="w-full py-3 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-semibold rounded-xl hover:shadow-lg hover:scale-[1.02] transition">Create account</button></form><p className="text-center text-sm text-gray-600">Already have an account? <Link href="/login" className="font-medium text-violet-500">Sign in</Link></p></div></div>
+    </div>
+  );
+}
